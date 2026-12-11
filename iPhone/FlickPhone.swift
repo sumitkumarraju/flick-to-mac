@@ -25,7 +25,14 @@ struct SenderView: View {
     private var showingModal: Bool { importing || pickingPhoto || showingPairing || share != nil }
 
     var body: some View {
-        pickerContent
+        NavigationStack {
+            pickerContent
+                .navigationTitle("Flick")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { pairingButton }
+                }
+        }
             .sheet(isPresented: $showingPairing) { PairView(model: model) }
             .sheet(item: $share) { item in SystemShare(url: item.url) }
             .onChange(of: scenePhase, initial: true) { _, _ in updateContext() }
@@ -41,28 +48,27 @@ struct SenderView: View {
 
     private var content: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                topBar
-                VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 7) {
                     Text(title)
-                        .font(.system(size: 39, weight: .semibold, design: .rounded))
+                        .font(.largeTitle.bold())
                         .accessibilityAddTraits(.isHeader)
-                    Text(instruction).font(.subheadline).foregroundStyle(FlickStyle.muted)
+                    Text(instruction).font(.subheadline).foregroundStyle(.secondary)
                 }
                 ThrowStage(model: model)
                 controls
                 if let message = model.message {
                     Label(message, systemImage: "exclamationmark.circle")
-                        .font(.footnote).foregroundStyle(FlickStyle.orange)
+                        .font(.footnote).foregroundStyle(.orange)
                 }
             }
-            .padding(24)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 18)
             .frame(maxWidth: 520)
             .frame(maxWidth: .infinity)
         }
-        .background(FlickStyle.ink.ignoresSafeArea())
+        .background(FlickStyle.canvas.ignoresSafeArea())
         .overlay { WaterThrowOverlay(model: model).ignoresSafeArea() }
-        .preferredColorScheme(.dark)
     }
 
     private func importFile(_ result: Result<URL, any Error>) {
@@ -81,20 +87,18 @@ struct SenderView: View {
         model.setContext(foreground: scenePhase == .active, modal: showingModal)
     }
 
-    private var topBar: some View {
-        HStack(spacing: 10) {
-            FlickMark()
-            Text("Flick").font(.title2.bold())
-            Spacer()
-            Button {
-                showingPairing = true
-            } label: {
-                StatusPill(label: model.pairing == nil ? "Pair a Mac" : model.macName, online: model.pairing != nil)
-            }
-            .buttonStyle(.plain)
-            .disabled(busy)
-            .accessibilityLabel(model.pairing == nil ? "Pair a Mac" : "Paired with \(model.macName). Manage pairing")
+    private var pairingButton: some View {
+        Button {
+            showingPairing = true
+        } label: {
+            Label(model.pairing == nil ? "Pair Mac" : model.macName,
+                  systemImage: model.pairing == nil ? "qrcode.viewfinder" : "macbook")
+                .font(.subheadline.weight(.medium))
+                .lineLimit(1)
+                .labelStyle(.titleAndIcon)
         }
+        .disabled(busy)
+        .accessibilityLabel(model.pairing == nil ? "Pair a Mac" : "Paired with \(model.macName). Manage pairing")
     }
 
     private var title: String {
@@ -155,23 +159,22 @@ struct SenderView: View {
 
     private func action(_ label: String, symbol: String, perform: @escaping () -> Void) -> some View {
         Button(action: perform) {
-            Label(label, systemImage: symbol).font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 52)
-                .foregroundStyle(FlickStyle.ink)
-                .background(FlickStyle.orange, in: RoundedRectangle(cornerRadius: 14))
+            Label(label, systemImage: symbol)
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 36)
         }
-        .buttonStyle(.plain)
+        .controlSize(.large)
+        .flickPrimaryAction()
     }
 
     private func secondary(_ label: String, symbol: String, perform: @escaping () -> Void) -> some View {
         Button(action: perform) {
-            Label(label, systemImage: symbol).font(.subheadline.weight(.medium))
+            Label(label, systemImage: symbol)
+                .font(.subheadline.weight(.medium))
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .foregroundStyle(FlickStyle.orange)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.borderless)
     }
-
 
 }
 
@@ -246,7 +249,6 @@ struct PairView: View {
                 }
             }
         }
-        .tint(FlickStyle.orange)
     }
 
     private func pair(_ code: String) {

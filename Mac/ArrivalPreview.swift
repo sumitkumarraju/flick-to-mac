@@ -132,7 +132,6 @@ final class ArrivalPreview: NSObject, NSWindowDelegate {
         )
         panel.title = "Flick Preview"
         panel.delegate = self
-        panel.appearance = NSAppearance(named: .darkAqua)
         configure(panel)
         let host = NSHostingView(rootView: PreviewContent(url: url))
         host.sizingOptions = []
@@ -247,7 +246,7 @@ private struct PreviewContent: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(url.lastPathComponent).font(.headline).lineLimit(1)
                     Text(savedCopy == nil ? "Received from iPhone" : "Saved to Downloads → Flick")
-                        .font(.caption).foregroundStyle(FlickStyle.muted)
+                        .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 8)
                 Button("Open in App", systemImage: "arrow.up.forward.app") {
@@ -262,14 +261,13 @@ private struct PreviewContent: View {
                         save()
                     }
                     .disabled(saving)
-                    .tint(FlickStyle.orange)
-                    .buttonStyle(.borderedProminent)
+                    .flickPrimaryAction()
                 }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             if let error {
-                Text(error).font(.caption).foregroundStyle(FlickStyle.orange)
+                Text(error).font(.caption).foregroundStyle(.orange)
                     .padding(.horizontal, 16)
                     .padding(.bottom, 8)
             }
@@ -277,8 +275,7 @@ private struct PreviewContent: View {
             QuickLookContent(url: url)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .foregroundStyle(.white)
-        .background(FlickStyle.ink)
+        .background(FlickStyle.canvas)
     }
 
     private func save() {

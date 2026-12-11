@@ -28,6 +28,11 @@ struct ThrowStage: View {
         .frame(height: compact ? 131 : 255)
         .frame(maxWidth: .infinity)
         .clipShape(.rect(cornerRadius: compact ? 19 : 27))
+        .overlay {
+            RoundedRectangle(cornerRadius: compact ? 19 : 27)
+                .strokeBorder(.primary.opacity(0.08))
+                .allowsHitTesting(false)
+        }
         .task(id: model.throwSequence) {
             guard model.throwSequence > 0, isInTransfer, !reduceMotion else {
                 flightStart = nil
@@ -60,9 +65,9 @@ struct ThrowStage: View {
             y: origin.y + (exit.y - origin.y) * travel
         )
         return ZStack {
-            FlickStyle.panel
+            FlickStyle.surface
             RadialGradient(
-                colors: [FlickStyle.orange.opacity(0.16 + pose.energy * 0.17), .clear],
+                colors: [Color.accentColor.opacity(0.13 + pose.energy * 0.17), .clear],
                 center: UnitPoint(x: 0.5 + pose.side * 0.17, y: airborne ? 0.27 : 0.5),
                 startRadius: 4, endRadius: compact ? 80 : 155
             )
@@ -96,9 +101,9 @@ struct ThrowStage: View {
 
     private var guides: some View {
         ZStack {
-            Circle().strokeBorder(FlickStyle.orange.opacity(0.16), lineWidth: 1)
+            Circle().strokeBorder(Color.accentColor.opacity(0.20), lineWidth: 1)
                 .frame(width: compact ? 89 : 147, height: compact ? 89 : 147)
-            Circle().strokeBorder(FlickStyle.orange.opacity(0.24), style: StrokeStyle(lineWidth: 1, dash: [2, 8]))
+            Circle().strokeBorder(Color.accentColor.opacity(0.29), style: StrokeStyle(lineWidth: 1, dash: [2, 8]))
                 .frame(width: compact ? 115 : 207, height: compact ? 115 : 207)
         }
         .accessibilityHidden(true)
@@ -136,11 +141,11 @@ struct ThrowStage: View {
         VStack(spacing: 10) {
             Image(systemName: model.phase == .delivered ? "checkmark.circle" : "macbook")
                 .font(.system(size: compact ? 32 : 46, weight: .light))
-                .foregroundStyle(FlickStyle.orange)
+                .foregroundStyle(Color.accentColor)
                 .accessibilityHidden(true)
             if model.phase == .sending && !compact {
                 ProgressView(value: model.progress)
-                    .tint(FlickStyle.orange).frame(width: 104)
+                    .tint(Color.accentColor).frame(width: 104)
                     .accessibilityLabel("Transfer progress")
             }
         }
@@ -148,11 +153,11 @@ struct ThrowStage: View {
 
     @ViewBuilder private var empty: some View {
         if model.phase == .loading {
-            ProgressView().tint(FlickStyle.orange)
+            ProgressView().tint(Color.accentColor)
         } else {
             Image(systemName: model.pairing == nil ? "qrcode.viewfinder" : "doc.badge.plus")
                 .font(.system(size: compact ? 33 : 48, weight: .ultraLight))
-                .foregroundStyle(FlickStyle.orange)
+                .foregroundStyle(Color.accentColor)
                 .accessibilityHidden(true)
         }
     }

@@ -41,18 +41,32 @@ private struct WaterBurst: View {
     private let violet = Color(red: 0.63, green: 0.55, blue: 1)
 
     var body: some View {
-        let origin = CGPoint(x: size.width * (0.50 + side * 0.13), y: size.height * 0.18)
+        let origin = CGPoint(x: size.width * (0.50 + side * 0.13), y: 0)
+        let reach = hypot(max(origin.x, size.width - origin.x), size.height)
+        let crest = waveRadius(reach: reach, age: progress)
+        let pulse = min(1, progress * 18) * pow(1 - progress, 1.25)
+
         ZStack {
             ripples(origin: origin)
+                .distortionEffect(
+                    ShaderLibrary.flickTopWave(
+                        .float2(Float(origin.x), Float(origin.y)),
+                        .float(Float(crest)), .float(Float(pulse * 13))
+                    ),
+                    maxSampleOffset: CGSize(width: 14, height: 14)
+                )
             if progress < 0.46 {
-                lens
-                    .frame(width: 57, height: 67)
-                    .rotationEffect(.degrees(side * 18 - 7))
-                    .scaleEffect(0.50 + 0.65 * sin(.pi * min(1, progress / 0.46)))
+                WaterGlassLens(expanded: progress >= 0.16, tint: ice)
+                    .rotationEffect(.degrees(side * 15 - 5))
+                    .scaleEffect(0.68 + 0.48 * sin(.pi * min(1, progress / 0.46)))
                     .opacity(min(1, progress * 18) * max(0, 1 - progress / 0.46))
-                    .position(x: origin.x + side * progress * 17, y: origin.y - 25 * progress)
+                    .position(x: origin.x + side * progress * 17, y: 29 + 38 * progress)
             }
         }
+    }
+
+    private func waveRadius(reach: Double, age: Double) -> Double {
+        9 + reach * 1.12 * (1 - pow(1 - age, 1.62))
     }
 
     private func ripples(origin: CGPoint) -> some View {
@@ -86,7 +100,7 @@ private struct WaterBurst: View {
                 let age = (p - 0.08 * Double(index)) / (1 - 0.08 * Double(index))
                 guard age > 0, age < 1 else { continue }
                 let falloff = min(1, age * 13) * pow(1 - age, 1.24) / (1 + Double(index) * 0.76)
-                let radius = 9 + far * 1.12 * (1 - pow(1 - age, 1.62))
+                let radius = waveRadius(reach: far, age: age)
                 let wave = wavePath(center: origin, radius: radius, phase: p, offset: Double(index))
 
                 context.drawLayer { bloom in
@@ -137,34 +151,42 @@ private struct WaterBurst: View {
         return path
     }
 
-    private var lens: some View {
-        lensMaterial
-            .overlay {
-                DropSilhouette().strokeBorder(
-                    LinearGradient(colors: [.white.opacity(0.95), ice.opacity(0.64), .clear, FlickStyle.orange.opacity(0.72)],
-                                   startPoint: .topLeading, endPoint: .bottomTrailing),
-                    lineWidth: 1.2
-                )
-            }
-            .shadow(color: ice.opacity(0.60), radius: 14)
-    }
+}
 
-    @ViewBuilder private var lensMaterial: some View {
-        if #available(iOS 26, *) {
-            Color.clear.glassEffect(.regular.tint(ice.opacity(0.28)), in: DropSilhouette())
-        } else {
-            DropSilhouette().fill(.ultraThinMaterial)
+private struct WaterGlassLens: View {
+    @Namespace private var lens
+    let expanded: Bool
+    let tint: Color
+
+    var body: some View {
+        Group {
+            if #available(iOS 26, *) {
+                GlassEffectContainer(spacing: 0) {
+                    if expanded {
+                        Color.clear.frame(width: 86, height: 39)
+                            .glassEffect(.regular.tint(tint.opacity(0.27)), in: .capsule)
+                            .glassEffectID("throw-lens", in: lens)
+                    } else {
+                        Color.clear.frame(width: 52, height: 64)
+                            .glassEffect(.regular.tint(tint.opacity(0.29)), in: DropSilhouette())
+                            .glassEffectID("throw-lens", in: lens)
+                    }
+                }
+            } else if expanded {
+                Capsule().fill(.ultraThinMaterial).frame(width: 86, height: 39)
+            } else {
+                DropSilhouette().fill(.ultraThinMaterial).frame(width: 52, height: 64)
+            }
         }
+        .animation(.spring(duration: 0.30, bounce: 0.18), value: expanded)
+        .shadow(color: tint.opacity(0.57), radius: 15)
     }
 }
 
-private struct DropSilhouette: InsettableShape {
-    var insetAmount: CGFloat = 0
-
+private struct DropSilhouette: Shape {
     func path(in rect: CGRect) -> Path {
-        let box = rect.insetBy(dx: insetAmount, dy: insetAmount)
         func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-            CGPoint(x: box.minX + x * box.width, y: box.minY + y * box.height)
+            CGPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height)
         }
         var path = Path()
         path.move(to: point(0.50, 0.04))
@@ -174,9 +196,5 @@ private struct DropSilhouette: InsettableShape {
         path.addQuadCurve(to: point(0.50, 0.04), control: point(0.09, 0.39))
         path.closeSubpath()
         return path
-    }
-
-    func inset(by amount: CGFloat) -> Self {
-        Self(insetAmount: insetAmount + amount)
     }
 }

@@ -2,9 +2,9 @@
 
 <img src="iPhone/Assets.xcassets/AppIcon.appiconset/Flick.png" width="88" height="88" alt="Flick app icon">
 
-Throw a file from your iPhone to your Mac with a wrist flick. The card leaves the top of the iPhone screen, flies in from the bottom of the Mac display, and opens in a Quick Look window where it lands.
+Throw a file from your iPhone to your Mac with a wrist flick. The card leaves the top of the iPhone screen, flies in from the bottom of the Mac display, and opens in a Quick Look window where it lands. A top-edge shockwave follows the throw on the phone.
 
-[Download the universal Mac receiver](https://github.com/sumitkumarraju/flick-to-mac/releases/download/v1.0.0-beta.1/Flick-Receiver-macOS-universal.zip) · [Release notes and checksum](https://github.com/sumitkumarraju/flick-to-mac/releases/tag/v1.0.0-beta.1) · [Set up the iPhone app](#2-install-flick-on-iphone)
+[Download the universal Mac receiver](https://github.com/sumitkumarraju/flick-to-mac/releases/download/v1.0.0-beta.2/Flick-Receiver-macOS-universal.zip) · [Release notes and checksum](https://github.com/sumitkumarraju/flick-to-mac/releases/tag/v1.0.0-beta.2) · [Set up the iPhone app](#2-install-flick-on-iphone)
 
 > **Beta.** The Mac receiver is a GitHub download. Build and install the iPhone app through Xcode using your Apple Account. App Store and TestFlight builds are unavailable.
 
@@ -14,7 +14,7 @@ Throw a file from your iPhone to your Mac with a wrist flick. The card leaves th
 | --- | --- |
 | Mac receiver | macOS 15, Apple silicon or Intel |
 | iPhone sender | iOS 18 on a physical iPhone |
-| Building from source | Full Xcode. Tested with Xcode 27.2 |
+| Building from source | Full Xcode. Tested with Xcode 27.2. The iPhone targets also need the Apple Metal Toolchain |
 | Device signing | An Apple Account in Xcode. A free Personal Team works for personal device testing |
 
 For first pairing, keep both devices nearby with Wi-Fi on. Connecting them to the same Wi-Fi network is the simplest way to start. The USB cable is for installing the iPhone app.
@@ -23,7 +23,7 @@ For first pairing, keep both devices nearby with Wi-Fi on. Connecting them to th
 
 ### 1. Install Flick Receiver on your Mac
 
-1. Download and unzip [Flick-Receiver-macOS-universal.zip](https://github.com/sumitkumarraju/flick-to-mac/releases/download/v1.0.0-beta.1/Flick-Receiver-macOS-universal.zip).
+1. Download and unzip [Flick-Receiver-macOS-universal.zip](https://github.com/sumitkumarraju/flick-to-mac/releases/download/v1.0.0-beta.2/Flick-Receiver-macOS-universal.zip).
 2. Move **Flick Receiver.app** to **Applications** and open it. Wait for **Receiver online** and the pairing QR code.
 3. The beta is ad hoc signed and has no Apple notarization. If macOS blocks the download, you can [build and run the Mac app from source](#build-from-source). Apple explains the per-app prompt in its [macOS app security guide](https://support.apple.com/en-us/102445).
 
@@ -36,6 +36,8 @@ For first pairing, keep both devices nearby with Wi-Fi on. Connecting them to th
    cd flick-to-mac
    open Flick.xcodeproj
    ```
+
+   In Xcode, install **Metal Toolchain** from **Settings → Components** if prompted. You can also run `xcodebuild -downloadComponent MetalToolchain`. The prebuilt Mac receiver does not require this component.
 
 2. In **Xcode → Settings → Apple Accounts**, sign in. In the project editor, select the **Flick iPhone** target, open **Signing & Capabilities**, enable automatic signing, and choose your team. Choose the same team for the **Flick Share** target.
 3. If Xcode says the bundle ID is unavailable, select the **Flick project** in the project editor and search its **Build Settings** for **FLICK_IOS_BUNDLE_ID**. Set it to an identifier unique to you, such as `com.yourname.flick`. The extension’s bundle ID and its shared Keychain group derive from that setting.
@@ -89,7 +91,7 @@ The script writes the archive and checksum to `dist/`. The project uses Apple fr
 
 Files travel directly over the local connection between paired devices. Flick uses Bonjour for discovery, Keychain for the pairing key, and TLS with a pre-shared key for the transfer. Motion samples are processed on the iPhone. Flick sends one file at a time, up to 5 GB.
 
-The beta has been built for both platforms. A live iPhone-to-Mac PDF transfer and Mac-side preview lifecycle tests passed. Wireless throughput depends on the devices and network. Large-file performance on physical devices is still being validated.
+The beta has been built for both platforms. A live PDF and a 32 MiB test file transferred successfully between iPhone and Mac. Wireless throughput depends on the devices and network. Mac-side preview lifecycle tests verified that previews open and close without stopping the receiver.
 
 ## License
 

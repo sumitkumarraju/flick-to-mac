@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta.2
 
-- Add a screen-wide water ripple, glowing rim, and Liquid Glass drop to the iPhone throw animation and Share panel.
+- Update the iPhone app, Share panel, and Mac receiver to use system colors, native controls, and light and dark appearances.
+- Add a top-edge Metal shockwave and a morphing Liquid Glass lens to the iPhone throw.
+- Preserve the paired Mac handoff and automatic Quick Look previews.
 
 ## 1.0.0-beta.1
 

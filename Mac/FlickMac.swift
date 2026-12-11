@@ -13,7 +13,7 @@ struct FlickMac: App {
             ReceiverView(model: model)
                 .task { await model.startOnce() }
         }
-        .defaultSize(width: 540, height: 565)
+        .defaultSize(width: 570, height: 540)
         .windowResizability(.contentMinSize)
     }
 }
@@ -102,57 +102,33 @@ struct ReceiverView: View {
     @State private var confirmReset = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            HStack(spacing: 11) {
+        VStack(alignment: .leading, spacing: 20) {
+            HStack(alignment: .center, spacing: 12) {
                 FlickMark()
-                Text("Flick").font(.title2.bold())
-                Spacer()
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Flick Receiver").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    Text("Receive and preview files from your iPhone.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 8)
                 StatusPill(label: model.online ? "Receiver online" : "Receiver offline", online: model.online)
             }
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Catch files here.").font(.system(size: 35, weight: .semibold, design: .rounded))
-                Text("Incoming files open here. Save a copy when you want to keep one.")
-                    .foregroundStyle(FlickStyle.muted)
-                if !model.online {
-                    Text(model.status).font(.footnote).foregroundStyle(FlickStyle.orange)
-                }
+            if !model.online {
+                Label(model.status, systemImage: "info.circle")
+                    .font(.footnote).foregroundStyle(.secondary)
             }
             if let pairing = model.pairing { pairingCard(pairing) }
-            HStack {
-                Text("Recent arrivals").font(.headline)
-                Spacer()
-                Button("Open Saved Files", systemImage: "folder") { model.openInbox() }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(FlickStyle.orange)
-            }
-            if model.recent.isEmpty {
-                Text("Your next file will land here.")
-                    .font(.callout)
-                    .foregroundStyle(FlickStyle.muted)
-                    .frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
-            } else {
-                ScrollView {
-                    VStack(spacing: 8) {
-                        ForEach(Array(model.recent.enumerated()), id: \.offset) { _, url in
-                            Button {
-                                model.reopen(url)
-                            } label: {
-                                Label(url.lastPathComponent, systemImage: "doc")
-                                    .lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(10)
-                            }
-                            .buttonStyle(.plain)
-                            .background(FlickStyle.panel, in: RoundedRectangle(cornerRadius: 10))
-                        }
-                    }
-                }
-            }
+            recentFiles
             Spacer(minLength: 0)
         }
-        .padding(28)
-        .frame(minWidth: 510, minHeight: 530)
-        .background(FlickStyle.ink)
-        .preferredColorScheme(.dark)
+        .padding(24)
+        .frame(minWidth: 510, minHeight: 480)
+        .background(FlickStyle.canvas)
+        .toolbar {
+            ToolbarItem {
+                Button("Open Saved Files", systemImage: "folder") { model.openInbox() }
+            }
+        }
         .confirmationDialog("Replace your pairing key?", isPresented: $confirmReset) {
             Button("Replace Key", role: .destructive) {
                 copied = false
@@ -160,6 +136,41 @@ struct ReceiverView: View {
             }
         } message: {
             Text("You’ll need to pair your iPhone again.")
+        }
+    }
+
+    private var recentFiles: some View {
+        GroupBox {
+            if model.recent.isEmpty {
+                Label("Received files appear here.", systemImage: "tray")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 57, alignment: .leading)
+            } else {
+                ScrollView {
+                    VStack(spacing: 1) {
+                        ForEach(model.recent, id: \.self) { url in
+                            Button {
+                                model.reopen(url)
+                            } label: {
+                                HStack(spacing: 10) {
+                                    Label(url.lastPathComponent, systemImage: "doc")
+                                        .lineLimit(1)
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(.tertiary)
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 33, alignment: .leading)
+                                .contentShape(.rect)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+        } label: {
+            Text("Recent files").font(.headline)
         }
     }
 
@@ -177,25 +188,29 @@ struct ReceiverView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Pair your iPhone").font(.headline)
                 Text("In Flick on iPhone, tap Pair a Mac and scan this code.")
-                    .font(.callout).foregroundStyle(FlickStyle.muted)
+                    .font(.callout).foregroundStyle(.secondary)
                 Text(pairing.code)
                     .font(.system(.caption, design: .monospaced))
                     .textSelection(.enabled)
-                HStack(spacing: 14) {
+                HStack(spacing: 8) {
                     Button(copied ? "Copied" : "Copy key") {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(pairing.code, forType: .string)
                         copied = true
                     }
-                    Button("Reset key") { confirmReset = true }
+                    Menu("Pairing Options", systemImage: "ellipsis.circle") {
+                        Button("Reset Pairing Key", role: .destructive) { confirmReset = true }
+                    }
+                    .menuStyle(.borderlessButton)
                 }
-                .buttonStyle(.borderless)
-                .foregroundStyle(FlickStyle.orange)
+                .controlSize(.small)
+                .buttonStyle(.bordered)
             }
             Spacer(minLength: 0)
         }
         .padding(16)
-        .background(FlickStyle.panel, in: RoundedRectangle(cornerRadius: 18))
+        .background(FlickStyle.surface, in: RoundedRectangle(cornerRadius: 17))
+        .overlay { RoundedRectangle(cornerRadius: 17).strokeBorder(Color.primary.opacity(0.08)) }
     }
 
     private func qrImage(for code: String) -> NSImage? {

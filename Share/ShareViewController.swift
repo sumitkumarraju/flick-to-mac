@@ -154,7 +154,19 @@ private struct SharePanel: View {
     let finish: (Bool) -> Void
 
     var body: some View {
-        VStack(spacing: 12) {
+        ScrollView {
+            panelContent
+                .padding(22)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
+        }
+        .defaultScrollAnchor(.center, for: .alignment)
+        .background(FlickStyle.canvas.ignoresSafeArea())
+        .overlay { WaterThrowOverlay(model: model) }
+    }
+
+    private var panelContent: some View {
+        VStack(spacing: 13) {
             HStack(spacing: 10) {
                 FlickMark()
                 Text("Flick to Mac").font(.title3.bold())
@@ -162,42 +174,34 @@ private struct SharePanel: View {
                 Button(model.phase == .delivered ? "Done" : "Cancel") {
                     finish(model.phase == .delivered)
                 }
-                .tint(FlickStyle.orange)
+                .buttonStyle(.bordered)
             }
-            Spacer(minLength: 3)
             ThrowStage(model: model, compact: true)
             Text(title).font(.title2.weight(.semibold)).multilineTextAlignment(.center)
             if let file = model.file {
                 Text(file.url.lastPathComponent)
                     .font(.callout.weight(.medium)).lineLimit(1)
             }
-            Text(instruction).font(.callout).foregroundStyle(FlickStyle.muted)
+            Text(instruction).font(.callout).foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             if let message = model.message {
-                Text(message).font(.footnote).foregroundStyle(FlickStyle.orange)
+                Text(message).font(.footnote).foregroundStyle(.orange)
                     .multilineTextAlignment(.center)
             }
             switch model.phase {
             case .ready:
                 Button("Send Now", systemImage: "arrow.up.right") { model.send() }
-                    .buttonStyle(.borderedProminent)
-                    .tint(FlickStyle.orange)
-                    .foregroundStyle(FlickStyle.ink)
+                    .controlSize(.large)
+                    .flickPrimaryAction()
             case .sending:
-                ProgressView(value: model.progress).tint(FlickStyle.orange)
+                ProgressView(value: model.progress).tint(Color.accentColor)
                     .accessibilityLabel("Transfer progress")
             case .initial, .loading:
-                if model.pairing != nil && model.message == nil { ProgressView().tint(FlickStyle.orange) }
+                EmptyView()
             case .delivered:
                 EmptyView()
             }
-            Spacer(minLength: 3)
         }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(FlickStyle.ink.ignoresSafeArea())
-        .overlay { WaterThrowOverlay(model: model) }
-        .preferredColorScheme(.dark)
     }
 
     private var title: String {
