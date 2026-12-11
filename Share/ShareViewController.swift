@@ -196,6 +196,7 @@ private struct SharePanel: View {
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(FlickStyle.ink.ignoresSafeArea())
+        .overlay { WaterThrowOverlay(model: model) }
         .preferredColorScheme(.dark)
     }
 

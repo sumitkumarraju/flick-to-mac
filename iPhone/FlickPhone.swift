@@ -61,6 +61,7 @@ struct SenderView: View {
             .frame(maxWidth: .infinity)
         }
         .background(FlickStyle.ink.ignoresSafeArea())
+        .overlay { WaterThrowOverlay(model: model).ignoresSafeArea() }
         .preferredColorScheme(.dark)
     }
 

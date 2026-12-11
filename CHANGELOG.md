@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a screen-wide water ripple, glowing rim, and Liquid Glass drop to the iPhone throw animation and Share panel.
+
 ## 1.0.0-beta.1
 
 - Pair an iPhone with a Mac using a QR code and send a selected file with a wrist flick.

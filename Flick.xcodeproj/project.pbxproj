@@ -60,17 +60,23 @@
 		};
 		000000000000000000000009 = {
 			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "WaterThrowOverlay.swift";
+			sourceTree = "<group>";
+		};
+		00000000000000000000000A = {
+			isa = "PBXFileReference";
 			lastKnownFileType = "text.plist.xml";
 			path = "Info.plist";
 			sourceTree = "<group>";
 		};
-		00000000000000000000000A = {
+		00000000000000000000000B = {
 			isa = "PBXFileReference";
 			lastKnownFileType = "folder.assetcatalog";
 			path = "Assets.xcassets";
 			sourceTree = "<group>";
 		};
-		00000000000000000000000B = {
+		00000000000000000000000C = {
 			isa = "PBXGroup";
 			children = (
 				"000000000000000000000006",
@@ -78,142 +84,148 @@
 				"000000000000000000000008",
 				"000000000000000000000009",
 				"00000000000000000000000A",
+				"00000000000000000000000B",
 			);
 			path = "iPhone";
-			sourceTree = "<group>";
-		};
-		00000000000000000000000C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "FlickMac.swift";
 			sourceTree = "<group>";
 		};
 		00000000000000000000000D = {
 			isa = "PBXFileReference";
 			lastKnownFileType = "sourcecode.swift";
-			path = "Receiver.swift";
+			path = "FlickMac.swift";
 			sourceTree = "<group>";
 		};
 		00000000000000000000000E = {
 			isa = "PBXFileReference";
 			lastKnownFileType = "sourcecode.swift";
-			path = "ArrivalPreview.swift";
+			path = "Receiver.swift";
 			sourceTree = "<group>";
 		};
 		00000000000000000000000F = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "ArrivalPreview.swift";
+			sourceTree = "<group>";
+		};
+		000000000000000000000010 = {
 			isa = "PBXFileReference";
 			lastKnownFileType = "text.plist.xml";
 			path = "Info.plist";
 			sourceTree = "<group>";
 		};
-		000000000000000000000010 = {
+		000000000000000000000011 = {
 			isa = "PBXFileReference";
 			lastKnownFileType = "image.icns";
 			path = "Flick.icns";
 			sourceTree = "<group>";
 		};
-		000000000000000000000011 = {
+		000000000000000000000012 = {
 			isa = "PBXGroup";
 			children = (
-				"00000000000000000000000C",
 				"00000000000000000000000D",
 				"00000000000000000000000E",
 				"00000000000000000000000F",
 				"000000000000000000000010",
+				"000000000000000000000011",
 			);
 			path = "Mac";
-			sourceTree = "<group>";
-		};
-		000000000000000000000012 = {
-			isa = "PBXGroup";
-			children = (
-				"000000000000000000000014",
-				"000000000000000000000024",
-				"000000000000000000000038",
-			);
-			name = "Products";
 			sourceTree = "<group>";
 		};
 		000000000000000000000013 = {
 			isa = "PBXGroup";
 			children = (
-				"000000000000000000000005",
-				"00000000000000000000000B",
-				"000000000000000000000037",
-				"000000000000000000000011",
-				"000000000000000000000012",
+				"000000000000000000000015",
+				"000000000000000000000026",
+				"00000000000000000000003A",
 			);
+			name = "Products";
 			sourceTree = "<group>";
 		};
 		000000000000000000000014 = {
+			isa = "PBXGroup";
+			children = (
+				"000000000000000000000005",
+				"00000000000000000000000C",
+				"000000000000000000000039",
+				"000000000000000000000012",
+				"000000000000000000000013",
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000015 = {
 			isa = "PBXFileReference";
 			explicitFileType = "wrapper.application";
 			path = "Flick.app";
 			includeInIndex = 0;
 			sourceTree = "BUILT_PRODUCTS_DIR";
 		};
-		000000000000000000000015 = {
+		000000000000000000000016 = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000001";
 		};
-		000000000000000000000016 = {
+		000000000000000000000017 = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000002";
 		};
-		000000000000000000000017 = {
+		000000000000000000000018 = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000003";
 		};
-		000000000000000000000018 = {
+		000000000000000000000019 = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000004";
 		};
-		000000000000000000000019 = {
+		00000000000000000000001A = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000006";
 		};
-		00000000000000000000001A = {
+		00000000000000000000001B = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000007";
 		};
-		00000000000000000000001B = {
+		00000000000000000000001C = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000008";
 		};
-		00000000000000000000001C = {
-			isa = "PBXBuildFile";
-			fileRef = "00000000000000000000000A";
-		};
 		00000000000000000000001D = {
+			isa = "PBXBuildFile";
+			fileRef = "000000000000000000000009";
+		};
+		00000000000000000000001E = {
+			isa = "PBXBuildFile";
+			fileRef = "00000000000000000000000B";
+		};
+		00000000000000000000001F = {
 			isa = "PBXSourcesBuildPhase";
 			files = (
-				"000000000000000000000015",
 				"000000000000000000000016",
 				"000000000000000000000017",
 				"000000000000000000000018",
 				"000000000000000000000019",
 				"00000000000000000000001A",
 				"00000000000000000000001B",
+				"00000000000000000000001C",
+				"00000000000000000000001D",
 			);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		00000000000000000000001E = {
+		000000000000000000000020 = {
 			isa = "PBXFrameworksBuildPhase";
 			files = (
 			);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		00000000000000000000001F = {
+		000000000000000000000021 = {
 			isa = "PBXResourcesBuildPhase";
 			files = (
-				"00000000000000000000001C",
+				"00000000000000000000001E",
 			);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		000000000000000000000020 = {
+		000000000000000000000022 = {
 			isa = "XCBuildConfiguration";
 			name = "Debug";
 			buildSettings = {
@@ -235,7 +247,7 @@
 				ENABLE_TESTABILITY = "YES";
 			};
 		};
-		000000000000000000000021 = {
+		000000000000000000000023 = {
 			isa = "XCBuildConfiguration";
 			name = "Release";
 			buildSettings = {
@@ -256,23 +268,23 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 			};
 		};
-		000000000000000000000022 = {
+		000000000000000000000024 = {
 			isa = "XCConfigurationList";
 			buildConfigurations = (
-				"000000000000000000000020",
-				"000000000000000000000021",
+				"000000000000000000000022",
+				"000000000000000000000023",
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "Release";
 		};
-		000000000000000000000023 = {
+		000000000000000000000025 = {
 			isa = "PBXNativeTarget";
-			buildConfigurationList = "000000000000000000000022";
+			buildConfigurationList = "000000000000000000000024";
 			buildPhases = (
-				"00000000000000000000001D",
-				"00000000000000000000001E",
 				"00000000000000000000001F",
-				"000000000000000000000046",
+				"000000000000000000000020",
+				"000000000000000000000021",
+				"000000000000000000000049",
 			);
 			buildRules = (
 			);
@@ -280,78 +292,78 @@
 			);
 			name = "Flick iPhone";
 			productName = "Flick";
-			productReference = "000000000000000000000014";
+			productReference = "000000000000000000000015";
 			productType = "com.apple.product-type.application";
 		};
-		000000000000000000000024 = {
+		000000000000000000000026 = {
 			isa = "PBXFileReference";
 			explicitFileType = "wrapper.application";
 			path = "Flick Receiver.app";
 			includeInIndex = 0;
 			sourceTree = "BUILT_PRODUCTS_DIR";
 		};
-		000000000000000000000025 = {
+		000000000000000000000027 = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000001";
 		};
-		000000000000000000000026 = {
+		000000000000000000000028 = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000002";
 		};
-		000000000000000000000027 = {
+		000000000000000000000029 = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000003";
 		};
-		000000000000000000000028 = {
+		00000000000000000000002A = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000004";
 		};
-		000000000000000000000029 = {
-			isa = "PBXBuildFile";
-			fileRef = "00000000000000000000000C";
-		};
-		00000000000000000000002A = {
+		00000000000000000000002B = {
 			isa = "PBXBuildFile";
 			fileRef = "00000000000000000000000D";
 		};
-		00000000000000000000002B = {
+		00000000000000000000002C = {
 			isa = "PBXBuildFile";
 			fileRef = "00000000000000000000000E";
 		};
-		00000000000000000000002C = {
-			isa = "PBXBuildFile";
-			fileRef = "000000000000000000000010";
-		};
 		00000000000000000000002D = {
+			isa = "PBXBuildFile";
+			fileRef = "00000000000000000000000F";
+		};
+		00000000000000000000002E = {
+			isa = "PBXBuildFile";
+			fileRef = "000000000000000000000011";
+		};
+		00000000000000000000002F = {
 			isa = "PBXSourcesBuildPhase";
 			files = (
-				"000000000000000000000025",
-				"000000000000000000000026",
 				"000000000000000000000027",
 				"000000000000000000000028",
 				"000000000000000000000029",
 				"00000000000000000000002A",
 				"00000000000000000000002B",
+				"00000000000000000000002C",
+				"00000000000000000000002D",
 			);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		00000000000000000000002E = {
+		000000000000000000000030 = {
 			isa = "PBXFrameworksBuildPhase";
 			files = (
 			);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		00000000000000000000002F = {
+		000000000000000000000031 = {
 			isa = "PBXResourcesBuildPhase";
 			files = (
-				"00000000000000000000002C",
+				"00000000000000000000002E",
 			);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		000000000000000000000030 = {
+		000000000000000000000032 = {
 			isa = "XCBuildConfiguration";
 			name = "Debug";
 			buildSettings = {
@@ -371,7 +383,7 @@
 				ENABLE_TESTABILITY = "YES";
 			};
 		};
-		000000000000000000000031 = {
+		000000000000000000000033 = {
 			isa = "XCBuildConfiguration";
 			name = "Release";
 			buildSettings = {
@@ -390,22 +402,22 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 			};
 		};
-		000000000000000000000032 = {
+		000000000000000000000034 = {
 			isa = "XCConfigurationList";
 			buildConfigurations = (
-				"000000000000000000000030",
-				"000000000000000000000031",
+				"000000000000000000000032",
+				"000000000000000000000033",
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "Release";
 		};
-		000000000000000000000033 = {
+		000000000000000000000035 = {
 			isa = "PBXNativeTarget";
-			buildConfigurationList = "000000000000000000000032";
+			buildConfigurationList = "000000000000000000000034";
 			buildPhases = (
-				"00000000000000000000002D",
-				"00000000000000000000002E",
 				"00000000000000000000002F",
+				"000000000000000000000030",
+				"000000000000000000000031",
 			);
 			buildRules = (
 			);
@@ -413,87 +425,92 @@
 			);
 			name = "Flick Mac";
 			productName = "Flick Receiver";
-			productReference = "000000000000000000000024";
+			productReference = "000000000000000000000026";
 			productType = "com.apple.product-type.application";
 		};
-		000000000000000000000034 = {
+		000000000000000000000036 = {
 			isa = "PBXFileReference";
 			lastKnownFileType = "sourcecode.swift";
 			path = "ShareViewController.swift";
 			sourceTree = "<group>";
 		};
-		000000000000000000000035 = {
+		000000000000000000000037 = {
 			isa = "PBXFileReference";
 			lastKnownFileType = "text.plist.xml";
 			path = "Info.plist";
 			sourceTree = "<group>";
 		};
-		000000000000000000000036 = {
+		000000000000000000000038 = {
 			isa = "PBXFileReference";
 			lastKnownFileType = "text.plist.xml";
 			path = "Share.entitlements";
 			sourceTree = "<group>";
 		};
-		000000000000000000000037 = {
+		000000000000000000000039 = {
 			isa = "PBXGroup";
 			children = (
-				"000000000000000000000034",
-				"000000000000000000000035",
 				"000000000000000000000036",
+				"000000000000000000000037",
+				"000000000000000000000038",
 			);
 			path = "Share";
 			sourceTree = "<group>";
 		};
-		000000000000000000000038 = {
+		00000000000000000000003A = {
 			isa = "PBXFileReference";
 			explicitFileType = "wrapper.app-extension";
 			path = "Flick Share.appex";
 			includeInIndex = 0;
 			sourceTree = "BUILT_PRODUCTS_DIR";
 		};
-		000000000000000000000039 = {
+		00000000000000000000003B = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000001";
 		};
-		00000000000000000000003A = {
+		00000000000000000000003C = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000002";
 		};
-		00000000000000000000003B = {
+		00000000000000000000003D = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000003";
 		};
-		00000000000000000000003C = {
+		00000000000000000000003E = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000004";
 		};
-		00000000000000000000003D = {
+		00000000000000000000003F = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000007";
 		};
-		00000000000000000000003E = {
+		000000000000000000000040 = {
 			isa = "PBXBuildFile";
 			fileRef = "000000000000000000000008";
 		};
-		00000000000000000000003F = {
+		000000000000000000000041 = {
 			isa = "PBXBuildFile";
-			fileRef = "000000000000000000000034";
+			fileRef = "000000000000000000000009";
 		};
-		000000000000000000000040 = {
+		000000000000000000000042 = {
+			isa = "PBXBuildFile";
+			fileRef = "000000000000000000000036";
+		};
+		000000000000000000000043 = {
 			isa = "PBXSourcesBuildPhase";
 			files = (
-				"000000000000000000000039",
-				"00000000000000000000003A",
 				"00000000000000000000003B",
 				"00000000000000000000003C",
 				"00000000000000000000003D",
 				"00000000000000000000003E",
 				"00000000000000000000003F",
+				"000000000000000000000040",
+				"000000000000000000000041",
+				"000000000000000000000042",
 			);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		000000000000000000000041 = {
+		000000000000000000000044 = {
 			isa = "XCBuildConfiguration";
 			name = "Debug";
 			buildSettings = {
@@ -517,7 +534,7 @@
 				ENABLE_TESTABILITY = "YES";
 			};
 		};
-		000000000000000000000042 = {
+		000000000000000000000045 = {
 			isa = "XCBuildConfiguration";
 			name = "Release";
 			buildSettings = {
@@ -540,20 +557,20 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 			};
 		};
-		000000000000000000000043 = {
+		000000000000000000000046 = {
 			isa = "XCConfigurationList";
 			buildConfigurations = (
-				"000000000000000000000041",
-				"000000000000000000000042",
+				"000000000000000000000044",
+				"000000000000000000000045",
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "Release";
 		};
-		000000000000000000000044 = {
+		000000000000000000000047 = {
 			isa = "PBXNativeTarget";
-			buildConfigurationList = "000000000000000000000043";
+			buildConfigurationList = "000000000000000000000046";
 			buildPhases = (
-				"000000000000000000000040",
+				"000000000000000000000043",
 			);
 			buildRules = (
 			);
@@ -561,12 +578,12 @@
 			);
 			name = "Flick Share";
 			productName = "Flick Share";
-			productReference = "000000000000000000000038";
+			productReference = "00000000000000000000003A";
 			productType = "com.apple.product-type.app-extension";
 		};
-		000000000000000000000045 = {
+		000000000000000000000048 = {
 			isa = "PBXBuildFile";
-			fileRef = "000000000000000000000038";
+			fileRef = "00000000000000000000003A";
 			settings = {
 				ATTRIBUTES = (
 					"CodeSignOnCopy",
@@ -574,18 +591,18 @@
 				);
 			};
 		};
-		000000000000000000000046 = {
+		000000000000000000000049 = {
 			isa = "PBXCopyFilesBuildPhase";
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				"000000000000000000000045",
+				"000000000000000000000048",
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		000000000000000000000047 = {
+		00000000000000000000004A = {
 			isa = "XCBuildConfiguration";
 			name = "Debug";
 			buildSettings = {
@@ -597,7 +614,7 @@
 				ENABLE_TESTABILITY = "YES";
 			};
 		};
-		000000000000000000000048 = {
+		00000000000000000000004B = {
 			isa = "XCBuildConfiguration";
 			name = "Release";
 			buildSettings = {
@@ -608,29 +625,29 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 			};
 		};
-		000000000000000000000049 = {
+		00000000000000000000004C = {
 			isa = "XCConfigurationList";
 			buildConfigurations = (
-				"000000000000000000000047",
-				"000000000000000000000048",
+				"00000000000000000000004A",
+				"00000000000000000000004B",
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "Release";
 		};
-		00000000000000000000004A = {
+		00000000000000000000004D = {
 			isa = "PBXProject";
-			buildConfigurationList = "000000000000000000000049";
+			buildConfigurationList = "00000000000000000000004C";
 			compatibilityVersion = "Xcode 15.0";
 			attributes = {
 				LastUpgradeCheck = "2600";
 				TargetAttributes = {
-					000000000000000000000023 = {
+					000000000000000000000025 = {
 						CreatedOnToolsVersion = "26.0";
 					};
-					000000000000000000000033 = {
+					000000000000000000000035 = {
 						CreatedOnToolsVersion = "26.0";
 					};
-					000000000000000000000044 = {
+					000000000000000000000047 = {
 						CreatedOnToolsVersion = "26.0";
 					};
 				};
@@ -641,16 +658,16 @@
 				"en",
 				"Base",
 			);
-			mainGroup = "000000000000000000000013";
-			productRefGroup = "000000000000000000000012";
+			mainGroup = "000000000000000000000014";
+			productRefGroup = "000000000000000000000013";
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				"000000000000000000000023",
-				"000000000000000000000033",
-				"000000000000000000000044",
+				"000000000000000000000025",
+				"000000000000000000000035",
+				"000000000000000000000047",
 			);
 		};
 	};
-	rootObject = "00000000000000000000004A";
+	rootObject = "00000000000000000000004D";
 }
