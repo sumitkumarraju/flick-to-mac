@@ -23,7 +23,11 @@ app="$build_dir/Build/Products/Release/Flick Receiver.app"
 install -m 644 "$project_root/LICENSE" "$app/Contents/Resources/Flick-License.txt"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
-lipo "$app/Contents/MacOS/Flick Receiver" -verify_arch arm64 x86_64
+architectures=" $(xcrun lipo -archs "$app/Contents/MacOS/Flick Receiver") "
+if [[ "$architectures" != *' arm64 '* || "$architectures" != *' x86_64 '* ]]; then
+  printf 'Expected an Apple silicon and Intel build, got:%s\n' "$architectures" >&2
+  exit 1
+fi
 archive='Flick-Receiver-macOS-universal.zip'
 ditto -c -k --keepParent "$app" "$build_dir/$archive"
 mv "$build_dir/$archive" "$output_dir/$archive"
