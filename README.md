@@ -2,9 +2,9 @@
 
 <img src="iPhone/Assets.xcassets/AppIcon.appiconset/Flick.png" width="88" height="88" alt="Flick app icon">
 
-Throw a file from your iPhone to your Mac with a wrist flick. The card leaves the top of the iPhone screen, flies in from the bottom of the Mac display, and opens in a Quick Look window where it lands. A top-edge shockwave follows the throw on the phone.
+Throw a file from your iPhone to your Mac with a wrist flick. A water ripple follows the throw and lights up the Flick pill at the upper right of your Mac display when the file arrives. The pill shows transfer status with symbols. Hover to see a thumbnail, recent arrivals, and pairing controls. Supported Mac trackpads provide haptic feedback.
 
-[Download the universal Mac receiver](https://github.com/sumitkumarraju/flick-to-mac/releases/download/v1.0.0-beta.2/Flick-Receiver-macOS-universal.zip) · [Release notes and checksum](https://github.com/sumitkumarraju/flick-to-mac/releases/tag/v1.0.0-beta.2) · [Set up the iPhone app](#2-install-flick-on-iphone)
+[Download the universal Mac receiver](https://github.com/sumitkumarraju/flick-to-mac/releases/download/v1.0.0-beta.3/Flick-Receiver-macOS-universal.zip) · [Release notes and checksum](https://github.com/sumitkumarraju/flick-to-mac/releases/tag/v1.0.0-beta.3) · [Set up the iPhone app](#2-install-flick-on-iphone)
 
 > **Beta.** The Mac receiver is a GitHub download. Build and install the iPhone app through Xcode using your Apple Account. App Store and TestFlight builds are unavailable.
 
@@ -14,7 +14,7 @@ Throw a file from your iPhone to your Mac with a wrist flick. The card leaves th
 | --- | --- |
 | Mac receiver | macOS 15, Apple silicon or Intel |
 | iPhone sender | iOS 18 on a physical iPhone |
-| Building from source | Full Xcode. Tested with Xcode 27.2. The iPhone targets also need the Apple Metal Toolchain |
+| Building from source | Full Xcode and the Apple Metal Toolchain. Tested with Xcode 27.2 |
 | Device signing | An Apple Account in Xcode. A free Personal Team works for personal device testing |
 
 For first pairing, keep both devices nearby with Wi-Fi on. Connecting them to the same Wi-Fi network is the simplest way to start. The USB cable is for installing the iPhone app.
@@ -23,8 +23,8 @@ For first pairing, keep both devices nearby with Wi-Fi on. Connecting them to th
 
 ### 1. Install Flick Receiver on your Mac
 
-1. Download and unzip [Flick-Receiver-macOS-universal.zip](https://github.com/sumitkumarraju/flick-to-mac/releases/download/v1.0.0-beta.2/Flick-Receiver-macOS-universal.zip).
-2. Move **Flick Receiver.app** to **Applications** and open it. Wait for **Receiver online** and the pairing QR code.
+1. Download and unzip [Flick-Receiver-macOS-universal.zip](https://github.com/sumitkumarraju/flick-to-mac/releases/download/v1.0.0-beta.3/Flick-Receiver-macOS-universal.zip).
+2. Move **Flick Receiver.app** to **Applications** and open it. Hover over the pill below the upper-right menu bar or select **Show Flick Pill** from the Flick menu bar icon. The position leaves room for notch apps such as Vorssaint.
 3. The beta is ad hoc signed and has no Apple notarization. If macOS blocks the download, you can [build and run the Mac app from source](#build-from-source). Apple explains the per-app prompt in its [macOS app security guide](https://support.apple.com/en-us/102445).
 
 ### 2. Install Flick on iPhone
@@ -48,9 +48,9 @@ For first pairing, keep both devices nearby with Wi-Fi on. Connecting them to th
 
 ### 3. Pair once and send
 
-1. In Flick on iPhone, tap **Pair a Mac** and scan the QR in Flick Receiver. You can paste the pairing key instead. Allow **Local Network** access when asked.
+1. In the Flick pill on Mac, click **Pair iPhone**. In Flick on iPhone, tap **Pair a Mac** and scan the QR code. You can also use **Copy Key** and paste the pairing key on iPhone. Allow **Local Network** access when asked.
 2. Choose a file, photo, or video. Once you see **Ready to flick**, hold the phone still for a beat and give it a quick forward wrist flick. A haptic tap marks the throw. **Send Now** is available for testing or accessible use.
-3. The card lands on the Mac and expands when the file is ready. Every completed Flick transfer opens a preview window. For formats that Quick Look can’t render, use **Open in App** if you have a compatible viewer.
+3. The pill shows a down arrow for an incoming file. Once the transfer finishes, the pill shows a checkmark and expands with a water ripple and a file thumbnail. Click **Open Preview** to see it in Quick Look. For formats that Quick Look can’t render, use **Open in App** if you have a compatible viewer.
 4. Choose **Save to Downloads** to keep a copy in **Downloads → Flick**. Arrivals stay in temporary storage during the receiver session.
 
 ## Send from Photos or Files
@@ -63,16 +63,16 @@ Flick to Mac uses your saved pairing and its own encrypted local transfer. Nativ
 
 | What you see | What to check |
 | --- | --- |
-| Mac says **Receiver offline** | Open Flick Receiver, allow Local Network access in **System Settings → Privacy & Security**, and respond to any macOS Keychain prompt for Flick. |
+| The Flick pill shows a disconnected symbol | Open Flick Receiver, allow Local Network access in **System Settings → Privacy & Security**, and respond to any macOS Keychain prompt for Flick. |
 | The Mac is online but receives nothing | Try **Send Now**. Check Local Network access on iPhone and that both devices are on the same Wi-Fi. If the Mac’s pairing key changed, tap the Mac name at the top of Flick, choose **Forget Mac**, and scan the current QR code. |
 | **Flick to Mac** is missing from Share | Select one item in Photos or Files, check **More**, and confirm the **Flick Share** extension is signed by the same team as **Flick iPhone**. |
 | The wrist flick doesn’t register | Wait for **Ready to flick**, pause for a beat, then tilt the phone forward with a quick wrist movement. Use **Send Now** to check the connection on its own. |
-| A large file takes longer to open | The Mac begins the animation when it receives the file metadata. The preview opens after all bytes arrive. iCloud-backed items may also need to download to the iPhone first. |
+| A large file takes longer to arrive | The pill indicates a transfer as soon as the Mac receives the file metadata. The file thumbnail appears after all bytes arrive. iCloud-backed items may also need to download to the iPhone first. |
 | iOS says Flick is unavailable | Reconnect and rerun the **Flick iPhone** scheme in Xcode. Personal Team builds expire and need to be signed and installed again periodically. |
 
 ## Build from source
 
-Open `Flick.xcodeproj` and select **Flick Mac** to run the receiver from Xcode. To build a universal Mac ZIP and SHA-256 checksum locally:
+Install **Metal Toolchain** from **Xcode → Settings → Components**, open `Flick.xcodeproj`, and select **Flick Mac** to run the receiver from Xcode. To build a universal Mac ZIP and SHA-256 checksum locally:
 
 ```sh
 ./scripts/package-mac.sh
@@ -83,7 +83,7 @@ The script writes the archive and checksum to `dist/`. The project uses Apple fr
 | Directory | Contents |
 | --- | --- |
 | [iPhone/](iPhone/) | SwiftUI sender, Core Motion gesture, file preparation, and throw animation |
-| [Mac/](Mac/) | Bonjour receiver, catch animation, and Quick Look windows |
+| [Mac/](Mac/) | Bonjour receiver, status pill, and Quick Look previews |
 | [Share/](Share/) | The iOS share extension |
 | [Shared/](Shared/) | Pairing, encrypted transfer, timing, and shared visual components |
 

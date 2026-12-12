@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.3
+
+- Move the Mac receiver into a separate upper-right pill. Symbols indicate transfer status. Hover to see recent arrivals, pairing controls, and Quick Look previews.
+- Show a thumbnail and a Metal water ripple in the pill after each completed transfer. The animation respects Reduce Motion, and supported trackpads provide haptic feedback on hover and arrival.
+
 ## 1.0.0-beta.2
 
 - Update the iPhone app, Share panel, and Mac receiver to use system colors, native controls, and light and dark appearances.
